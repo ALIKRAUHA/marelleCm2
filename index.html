@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>La marelle du CM2</title>
+<meta name="claude:search" content="Neuf mini-jeux en français pour réviser le programme de CM2 : calcul mental, fractions, droite graduée, conjugaison, nature des mots, homophones, frise historique, mémory des capitales et grand quiz. L'élève choisit une case d'une marelle peinte sur une cour bleue, joue et gagne des étoiles. Jeu éducatif, école primaire, cycle 3.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c5bbf">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marelle CM2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+/* Cour de récré : sol bleu, peinture blanche, jaune, corail, ciel */
+:root{color-scheme:light dark;--bg:light-dark(#1c5bbf,#0c2a5e);--line:light-dark(#fff,#d5e2fa);--card:light-dark(#fff,#163d80);--ink:light-dark(#10254d,#f3f7ff);--key:light-dark(#e3eefc,#24529f);--y:light-dark(#ffd23f,#f0c02f);--c:light-dark(#ff8364,#f07a5c);--s:light-dark(#9fd8ff,#82c0ec);--w:var(--bg);--dark:#10254d;--ok:light-dark(#c9f2d3,#1c6b45);--no:light-dark(#ffd9cf,#8c3421)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--y);outline-offset:3px}
+.go{background:var(--y);color:var(--dark);font-weight:800;border-radius:12px;padding:10px 22px}
+.ghost{background:none;border:3px solid var(--line);border-radius:12px;padding:8px 18px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body style="padding-top:env(safe-area-inset-top)">
+
+<style>
+#home{display:grid;gap:22px;max-width:1080px;margin:auto;padding:24px 16px 36px}
+#home h1{font-size:clamp(36px,9vw,52px)}#home p{margin:10px 0 0;max-width:34ch}
+.who{display:flex;gap:14px;align-items:center}.who>span{flex:none}.who svg{width:96px;display:block}
+#tot{display:inline-block;margin-top:12px;font-size:24px;color:var(--y)}
+#court{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--line);padding:6px;border-radius:150px 150px 10px 10px;max-width:470px;width:100%;margin:auto}
+#court button{position:relative;color:var(--dark);padding:12px 10px;min-height:98px;display:grid;place-content:center;justify-items:center;text-align:center;line-height:1.2;transition:filter .15s}
+#court button:hover{filter:brightness(1.07)}#court button:active{filter:brightness(.93)}
+#court .wide{grid-column:1/-1}
+#court .sky{border-radius:144px 144px 0 0;min-height:132px;padding-top:26px}
+#court b{font:400 22px/1.1 "Lilita One",Nunito,sans-serif}#court small{font-size:14px}
+.st{letter-spacing:2px;font-size:17px;line-height:1.2}
+#court .palet{position:absolute;right:10px;bottom:8px;width:34px}
+.foot{font-size:14px}
+@media(min-width:760px){#home{grid-template-columns:1fr 470px;align-items:center;min-height:100vh}.who{display:block}.who svg{width:210px}}
+</style>
+<main id="home">
+ <div><div class="who"><span id="bird0"></span><div><h1>La marelle du CM2</h1><p>Choisis une case, joue et gagne jusqu'à 3 étoiles. Objectif : atteindre le Ciel !</p></div></div>
+ <div class="big" id="tot"></div></div>
+ <div id="court"></div>
+ <div class="foot">Tes étoiles restent sur cet appareil. <button id="reset" style="background:none;text-decoration:underline">Tout effacer</button></div>
+</main>
+
+<style>
+#play{max-width:660px;margin:auto;padding:14px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}.top h2{font-size:25px;flex:1}
+#bar{display:flex;gap:5px;margin-bottom:14px}#bar i{flex:1;height:12px;border-radius:6px;background:#ffffff40}#bar .v{background:var(--y)}#bar .x{background:var(--c)}#bar .n{background:#fff}
+#card{background:var(--card);color:var(--ink);border-radius:20px;padding:20px 16px}
+.q{font-size:clamp(21px,5.6vw,27px);font-weight:800;line-height:1.3;margin:0 0 6px;text-align:center;text-wrap:balance}
+.hint{text-align:center;margin:0 0 16px;font-size:16px}
+.opts{display:grid;gap:10px}.opts button{background:var(--key);border-radius:12px;padding:11px 14px;font-weight:800;text-align:left;display:flex;gap:10px;align-items:center}
+.opts em{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:15px}
+.opts button:disabled,.words button:disabled,.bar button:disabled{cursor:default}
+#card .ok{background:var(--ok)}#card .no{background:var(--no)}#card .sel{background:var(--y);color:var(--dark)}
+.scr{font:400 38px/1.2 "Lilita One",sans-serif;text-align:center;border-bottom:4px solid currentColor;width:190px;margin:0 auto 16px;min-height:50px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:340px;margin:auto}.pad button{background:var(--key);border-radius:12px;font-size:23px;font-weight:800;min-height:54px}.pad .go{grid-column:1/-1;background:var(--y);font-size:18px}
+.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.1;font-size:1.15em;margin:0 4px}.fr span:first-child{border-bottom:3px solid currentColor;padding:0 6px 2px}
+.bar{display:flex;border:4px solid currentColor;border-radius:8px;overflow:hidden;margin:0 0 12px}.bar button{flex:1;min-height:74px;padding:0;background:transparent;border-right:2px solid currentColor}.bar button:last-child{border:0}.bar .on{background:var(--c)}
+.line{display:flex;position:relative;margin:26px -8px 6px}.line::before{content:"";position:absolute;left:4.5%;right:4.5%;top:30px;height:4px;background:currentColor}
+.line button{flex:1;padding:0;height:62px;background:none;position:relative}.line button::before{content:"";position:absolute;left:calc(50% - 2px);top:16px;width:4px;height:32px;background:currentColor}
+#card .line .sel,#card .line .ok,#card .line .no{background:none;color:inherit}
+.line .sel::after,.line .ok::after,.line .no::after{content:"";position:absolute;left:calc(50% - 12px);top:20px;width:24px;height:24px;border-radius:50%;background:var(--y);border:3px solid currentColor}.line .no::after{background:var(--c)}.line .ok::after{background:#3fbf74}
+.ends{display:flex;justify-content:space-between;font-weight:800;margin-bottom:16px}
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}.words button{background:var(--key);border-radius:10px;padding:6px 12px;font-size:20px;font-weight:800}
+.mid{display:grid;justify-content:center}
+#fb{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#fb svg{width:72px;flex:none}#fb div{flex:1 1 170px}#fb b{font:400 22px "Lilita One",sans-serif;display:block}
+.memo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.memo button{min-height:82px;border-radius:12px;padding:4px;font-weight:800;font-size:clamp(14px,3.9vw,18px);line-height:1.15;background:var(--bg);color:#fff;border:3px solid var(--key)}
+.memo .up{background:var(--s);color:var(--dark)}.memo .pair{background:var(--y);color:var(--dark)}
+.end{text-align:center}.end svg{width:120px}.end h2{font-size:34px}.end .st{font-size:46px;color:light-dark(#d99a00,#ffd23f)}
+.end ul{text-align:left;padding-left:20px}.end li{margin:8px 0}.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+@media(min-width:620px){#card{padding:28px}.two{grid-template-columns:1fr 1fr}}
+</style>
+<main id="play" hidden>
+ <div class="top"><button class="ghost" id="back">Quitter</button><h2 id="gname"></h2></div>
+ <div id="bar"></div><div id="card"></div><div id="fb" aria-live="polite"></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a},
+pick=(a,n)=>shuf(a).slice(0,n),
+f=x=>{let[p,d]=String(+x.toFixed(4)).split('.');if(p.length>4)p=p.replace(/\B(?=(\d{3})+$)/g,' ');return d?p+','+d:p},
+fr=(n,d)=>`<span class="fr" role="img" aria-label="${n} sur ${d}"><span>${n}</span><span>${d}</span></span>`,
+stars=n=>'★'.repeat(n)+'☆'.repeat(3-n),
+bird=m=>`<svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="103" rx="34" ry="5" fill="#0003"/><path d="M52 86v15m-7 0h12M70 86v15m-7 0h12" stroke="#f08a24" stroke-width="4" stroke-linecap="round"/><path d="M22 66 3 48l6 26z" fill="#6b3d22"/><path d="M18 62c0-28 20-50 46-50 22 0 36 16 36 36 0 26-18 42-42 42S18 80 18 62z" fill="#a8683c"/><path d="M40 78c8-18 30-30 58-24-3 22-20 36-40 36-8 0-14-5-18-12z" fill="#fbe6c8"/><path d="M42 24C52 6 84 6 94 28 78 20 58 20 42 24z" fill="#6b3d22"/><path d="${m==1?'M24 50C10 34 10 20 16 10c16 8 32 22 34 40z':'M24 48c14-6 30 0 34 14-10 12-28 10-34-14z'}" fill="#7d4829"/><circle cx="78" cy="40" r="9" fill="#fff"/><circle cx="${m==2?77:80}" cy="${m==2?43:39}" r="4.5" fill="#10254d"/>${m==2?'<path d="M68 31l14-4" stroke="#4a2916" stroke-width="4" stroke-linecap="round"/>':''}<path d="${m==1?'M97 38l20 2-18 5 12 8-16-2z':'M97 40l20 7-20 7z'}" fill="#f7a531"/></svg>`;
+
+/* ---------- Données ---------- */
+const CONJ=[
+["Hier, nous ___ au parc.","aller, passé composé","sommes allés",["avons allé","sommes allé","étions allé"]],
+["Demain, tu ___ tes devoirs.","finir, futur","finiras",["finira","finiras-tu","finirais"]],
+["Autrefois, ils ___ à pied à l'école.","aller, imparfait","allaient",["allait","iraient","allèrent"]],
+["Le chevalier ___ son épée.","prendre, passé simple","prit",["pris","prena","prenait"]],
+["Vous ___ la vérité.","dire, présent","dites",["disez","dîtes","disiez"]],
+["Nous ___ du vélo chaque été.","faire, imparfait","faisions",["faisons","fesions","ferons"]],
+["Les filles ___ en retard.","arriver, passé composé","sont arrivées",["sont arrivés","ont arrivé","sont arrivée"]],
+["Je ___ la lettre demain.","envoyer, futur","enverrai",["envoyerai","enverrais","envoierai"]],
+["Elles ___ un grand bruit.","entendre, passé simple","entendirent",["entendèrent","entendaient","entendirents"]],
+["Tu ___ très fatigué.","être, imparfait","étais",["était","étaient","es"]],
+["Nous ___ une pomme.","manger, présent","mangeons",["mangons","mangeont","mangions"]],
+["Il ___ son repas quand je suis arrivé.","finir, plus-que-parfait","avait fini",["a fini","avais fini","était fini"]],
+["Vous ___ la mer du balcon.","voir, futur","verrez",["voirez","verez","verriez"]],
+["Les soldats ___ la ville.","quitter, passé simple","quittèrent",["quittaient","quittairent","quittérent"]],
+["Je ___ venir avec toi.","pouvoir, présent","peux",["peut","peus","pourrai"]],
+["Il ___ ses lacets.","attacher, présent","attache",["attaches","attachent","attachait"]],
+["Ils ___ leur ballon.","perdre, passé composé","ont perdu",["ont perdus","sont perdu","avaient perdu"]],
+["Nous ___ la table.","commencer à mettre, imparfait de « commencer »","commencions à mettre",["commençions à mettre","commençons à mettre","commencerions à mettre"]],
+["Elle ___ un beau voyage.","faire, passé simple","fit",["fis","faisa","fut"]],
+["Tu ___ dix ans en mars.","avoir, futur","auras",["aura","auras eu","aurais"]],
+["___ tes chaussures !","ranger, impératif, tu","Range",["Ranges","Rangé","Ranger"]],
+["Les enfants ___ au cinéma la veille.","aller, plus-que-parfait","étaient allés",["étaient allé","avaient allé","sont allés"]],
+["Je ___ le bus tous les matins.","prendre, présent","prends",["prend","prens","prenais"]],
+["Le roi ___ dans son château.","être, passé simple : « il ___ »","fut",["fût","fit","fus"]]
+].filter(x=>!/commencer à/.test(x[1])).map(x=>(x[1]=x[1].replace(/ : .*/,''),x));
+
+const CAT={N:"noms",A:"adjectifs",V:"verbes conjugués",D:"déterminants",O:"pronoms personnels",P:"prépositions",B:"adverbes"};
+const PHR=[
+"Le/D petit/A chat/N gris/A dort/V sur/P le/D canapé/N",
+"Nous/O mangeons/V souvent/B des/D pommes/N rouges/A",
+"Ma/D sœur/N joue/V dans/P le/D jardin/N fleuri/A",
+"Ils/O courent/V vite/B vers/P la/D vieille/A gare/N",
+"Cette/D immense/A tour/N domine/V la/D ville/N",
+"Elle/O range/V soigneusement/B ses/D livres/N neufs/A",
+"Le/D vent/N souffle/V et/C les/D feuilles/N tombent/V",
+"Tu/O marches/V lentement/B sous/P la/D pluie/N froide/A",
+"Mon/D voisin/N part/V avec/P ses/D deux/D chiens/N",
+"Je/O regarde/V un/D film/N drôle/A chez/P Paul/N",
+"Les/D jeunes/A élèves/N écoutent/V et/C ils/O notent/V",
+"Vous/O trouverez/V facilement/B ce/D petit/A village/N",
+"Un/D énorme/A requin/N nageait/V près/X du/X bateau/N",
+"Notre/D équipe/N gagnera/V demain/B sans/P difficulté/N"
+].map(s=>s.split(' ').map(w=>w.split('/')));
+
+const HOM=[
+["Il ___ oublié son cartable.","a",["à","as"],"On peut dire « il avait oublié » : c'est le verbe avoir."],
+["Je vais ___ la piscine.","à",["a","as"],"« Je vais avait » ne marche pas : c'est la préposition à."],
+["Les enfants ___ faim.","ont",["on","sont"],"On peut dire « avaient » : c'est le verbe avoir."],
+["___ part demain matin.","On",["Ont","On n'"],"On peut dire « il part » : c'est le pronom on."],
+["Léa ___ contente de son dessin.","est",["et","es"],"On peut dire « était » : c'est le verbe être."],
+["Du pain ___ du fromage.","et",["est","ai"],"On peut dire « et puis »."],
+["Ils ___ partis trop tôt.","sont",["son","ont"],"On peut dire « étaient » : c'est le verbe être."],
+["Il a perdu ___ bonnet.","son",["sont","sons"],"On peut dire « mon bonnet » : c'est un déterminant."],
+["Veux-tu du thé ___ du lait ?","ou",["où","houx"],"On peut dire « ou bien »."],
+["La ville ___ je suis né est grande.","où",["ou","août"],"Où avec accent indique un lieu."],
+["___ chaussures sont sales.","Ces",["C'est","Sait"],"On montre les chaussures : déterminant pluriel de « cette »."],
+["Il a mis ___ gants à lui.","ses",["ces","c'est"],"Ce sont les siens : ses."],
+["___ mon meilleur ami.","C'est",["Ces","S'est"],"On peut dire « cela est »."],
+["Elle ___ levée tôt.","s'est",["c'est","ses"],"Verbe se lever : on peut dire « je me suis levée »."],
+["Regarde ___ beau papillon !","ce",["se","ceux"],"Ce est un déterminant devant le nom."],
+["Le chat ___ cache.","se",["ce","ceux"],"Verbe se cacher : « je me cache »."],
+["Il est ___ haut, sur l'étagère.","là",["la","l'a"],"Là avec accent indique un lieu."],
+["Ce livre, je ___ déjà lu.","l'ai",["les","lait"],"On peut dire « je l'avais déjà lu »."],
+["Ils rangent ___ affaires.","leurs",["leur","l'heure"],"Plusieurs affaires : leurs prend un s."],
+["Je ___ donne un conseil, à eux.","leur",["leurs","l'heure"],"Devant un verbe, leur ne prend jamais de s."],
+["Tu ___ beaucoup de chance.","as",["a","à"],"Avec tu, avoir s'écrit as."],
+["Il ___ que tu viennes.","faut",["faux","fau"],"Verbe falloir : il faut."]
+];
+
+const EV=[[-52,"Vercingétorix est battu à Alésia"],[800,"Charlemagne est couronné empereur"],[1492,"Christophe Colomb atteint l'Amérique"],[1515,"François Ier gagne à Marignan"],[1598,"Henri IV signe l'édit de Nantes"],[1661,"Louis XIV commence à gouverner seul"],[1789,"Prise de la Bastille"],[1792,"Proclamation de la Première République"],[1804,"Napoléon Ier est sacré empereur"],[1848,"Abolition définitive de l'esclavage en France"],[1882,"L'école devient obligatoire (Jules Ferry)"],[1889,"Inauguration de la tour Eiffel"],[1905,"Séparation des Églises et de l'État"],[1914,"Début de la Première Guerre mondiale"],[1918,"Armistice du 11 novembre"],[1936,"Premiers congés payés (Front populaire)"],[1939,"Début de la Seconde Guerre mondiale"],[1944,"Débarquement de Normandie"],[1945,"Les Françaises votent pour la première fois"],[1957,"Traité de Rome : naissance de la CEE"],[1969,"Premiers pas sur la Lune"],[1989,"Chute du mur de Berlin"],[2002,"Premières pièces en euros"]];
+const yr=y=>y<0?-y+' av. J.-C.':y;
+
+const CAP=[["France","Paris"],["Espagne","Madrid"],["Italie","Rome"],["Allemagne","Berlin"],["Portugal","Lisbonne"],["Belgique","Bruxelles"],["Grèce","Athènes"],["Pologne","Varsovie"],["Autriche","Vienne"],["Irlande","Dublin"],["Suède","Stockholm"],["Finlande","Helsinki"],["Hongrie","Budapest"],["Danemark","Copenhague"],["Pays-Bas","Amsterdam"],["Roumanie","Bucarest"],["Bulgarie","Sofia"],["Croatie","Zagreb"]];
+
+const QUIZ=[
+["Comment s'appelle le passage de l'eau liquide à la vapeur ?","La vaporisation",["La fusion","La solidification","La condensation"]],
+["Quelle planète est la plus proche du Soleil ?","Mercure",["Vénus","Mars","La Terre"]],
+["En combien de temps la Terre tourne-t-elle sur elle-même ?","Environ 24 heures",["Environ 1 mois","Environ 1 an","Environ 12 heures"]],
+["Quel organe fait circuler le sang ?","Le cœur",["Les poumons","L'estomac","Le foie"]],
+["Où les nutriments passent-ils dans le sang ?","Dans l'intestin grêle",["Dans la bouche","Dans l'estomac","Dans l'œsophage"]],
+["Quelle source d'énergie est renouvelable ?","Le vent",["Le pétrole","Le charbon","Le gaz naturel"]],
+["Quel matériau conduit l'électricité ?","Le cuivre",["Le bois sec","Le plastique","Le verre"]],
+["Par quoi commence une chaîne alimentaire ?","Un végétal",["Un herbivore","Un carnivore","Un insecte"]],
+["Eau et sel dissous : quel mélange obtient-on ?","Homogène",["Hétérogène","Solide","Gazeux"]],
+["Quel est le plus long fleuve de France ?","La Loire",["La Seine","Le Rhône","La Garonne"]],
+["Quel est le plus haut sommet des Alpes ?","Le mont Blanc",["Le Vignemale","Le puy de Sancy","Le mont Ventoux"]],
+["Dans quel océan se trouve La Réunion ?","L'océan Indien",["L'océan Atlantique","L'océan Pacifique","L'océan Arctique"]],
+["Combien de régions compte la France métropolitaine ?","13",["18","22","101"]],
+["Combien de pays sont membres de l'Union européenne ?","27",["12","19","50"]],
+["Dans quelle ville française siège le Parlement européen ?","Strasbourg",["Paris","Lyon","Lille"]],
+["Qui vote les lois en France ?","Le Parlement",["Le président","Les maires","Les juges"]],
+["Pour combien d'années le président est-il élu ?","5 ans",["4 ans","6 ans","7 ans"]],
+["Quelle est la devise de la République ?","Liberté, Égalité, Fraternité",["Liberté, Justice, Paix","Unité, Force, Progrès","Égalité, Travail, Liberté"]],
+["À quel âge peut-on voter en France ?","18 ans",["16 ans","20 ans","21 ans"]],
+["Combien de minutes dans trois quarts d'heure ?","45 min",["30 min","34 min","75 min"]],
+["2,5 km, c'est…","2 500 m",["250 m","25 m","25 000 m"]],
+["Périmètre d'un carré de 6 cm de côté ?","24 cm",["36 cm","12 cm","18 cm"]],
+["Aire d'un rectangle de 7 cm sur 4 cm ?","28 cm²",["22 cm²","11 cm²","28 cm"]],
+["Comment nomme-t-on un angle plus petit qu'un angle droit ?","Aigu",["Obtus","Plat","Plein"]],
+["Un triangle avec trois côtés égaux est…","équilatéral",["isocèle seulement","rectangle","quelconque"]],
+["Combien font 25 % de 80 ?","20",["25","40","16"]],
+["3 cahiers coûtent 4,50 €. Combien coûtent 5 cahiers ?","7,50 €",["6,50 €","9 €","22,50 €"]],
+["1 hectolitre, c'est…","100 litres",["10 litres","1 000 litres","0,01 litre"]]
+];
+
+/* ---------- Générateurs ---------- */
+const calc=()=>shuf([0,0,0,1,1,2,3,4,5,6]).map(t=>{
+ let a,b;
+ if(t==0){a=R(4,9);b=R(6,12);return{q:`${a} × ${b}`,a:a*b}}
+ if(t==1){a=R(11,999);const d=R(0,1)?10:100,m=[10,100,1000][R(0,2)];return{q:`${f(a/d)} × ${f(m)}`,a:a*m/d,why:`Chaque chiffre avance de ${Math.log10(m)} rang${m>10?'s':''}.`}}
+ if(t==2){a=R(12,980);const m=[10,100][R(0,1)];return{q:`${a} ÷ ${m}`,a:a/m,why:`Chaque chiffre recule de ${Math.log10(m)} rang${m>10?'s':''}.`}}
+ if(t==3){a=R(11,79);b=R(11,79);return{q:`${f(a/10)} + ${f(b/10)}`,a:(a+b)/10,why:'Aligne les unités, puis les dixièmes.'}}
+ if(t==4){a=R(6,9);b=R(4,12);return{q:`${a*b} ÷ ${a}`,a:b,why:`${a} × ${b} = ${a*b}`}}
+ if(t==5){a=R(12,48);return{q:`${a} × 5`,a:a*5,why:`C'est la moitié de ${a} × 10.`}}
+ a=R(11,89);return{q:`100 − ${a}`,a:100-a,why:`${a} + ${100-a} = 100`}
+});
+const frac=()=>pick([[1,2],[3,4],[2,3],[2,5],[4,5],[5,6],[1,4],[1,3],[3,5],[5,4],[3,2],[4,3],[7,5]],8).map(([n,d])=>{const ks=[1,2,3,4,5].filter(k=>d*k<=10&&(d*k>3)&&(k>1||n>d||d>5));return{n,d,k:ks[R(0,ks.length-1)]}});
+const droite=()=>shuf([0,1,2,3,0,1,2,3]).map((t,i)=>{
+ const k=R(1,9);let lo,div;
+ if(t==0){lo=R(0,8)*10;div=10}else if(t==1){lo=R(10,89)*10;div=100}else if(t==2){lo=R(1,8)*10;div=1e-5}else{lo=R(0,4)*10;div=10}
+ const v=f((lo+k)/div);
+ return{k,lo:f(lo/div),hi:f((lo+10)/div),v,html:t==3||(t==1&&R(0,1))?fr(lo+k,div):v,step:f(1/div)}
+});
+const qcm=a=>a.map(([q,a,w,why])=>({q,a,c:shuf([a,...w]),why}));
+
+/* ---------- Affichage des questions ---------- */
+let cur,done;
+const card=$('#card'),
+choice=(r,h)=>{card.innerHTML=`<p class="q">${r.q.replace('___','<u>&nbsp;&nbsp;…&nbsp;&nbsp;</u>')}</p>${r.h?`<p class="hint">${r.h}</p>`:'<p class="hint"></p>'}<div class="opts two">${r.c.map((c,i)=>`<button id="o${i}">${c}</button>`).join('')}</div>`;
+ card.querySelectorAll('.opts button').forEach((b,i)=>b.onclick=()=>{const ok=r.c[i]==r.a;card.querySelectorAll('.opts button').forEach((x,j)=>{x.disabled=1;if(r.c[j]==r.a)x.className='ok'});if(!ok)b.className='no';done(ok,r.q.includes('___')?r.q.replace('___',`<b style="display:inline;font:inherit;text-decoration:underline">${r.a}</b>`):r.a,r.why,r.q.includes('___')?'':r.q)})};
+let keyH=null;
+const pad=r=>{let s='';card.innerHTML=`<p class="q" style="font-size:38px">${r.q}</p><div class="scr" id="scr" aria-live="polite"></div><div class="pad">${[1,2,3,4,5,6,7,8,9,',',0,'⌫'].map(k=>`<button data-k="${k}" ${k=='⌫'?'aria-label="Effacer"':k==','?'aria-label="Virgule"':''}>${k}</button>`).join('')}<button class="go" data-k="ok">Valider</button></div>`;
+ const hit=k=>{if(k=='⌫')s=s.slice(0,-1);else if(k=='ok'){if(!/\d/.test(s))return;keyH=null;card.querySelectorAll('button').forEach(b=>b.disabled=1);const ok=Math.abs(parseFloat(s.replace(',','.'))-r.a)<1e-6;$('#scr').classList.add(ok?'ok':'no');return done(ok,`${r.q} = ${f(r.a)}`,r.why)}else if(s.length<8&&!(k==','&&(s.includes(',')||!s)))s+=k;$('#scr').textContent=s};
+ card.querySelectorAll('button').forEach(b=>b.onclick=()=>hit(b.dataset.k));keyH=hit};
+const fbar=r=>{const p=r.d*r.k,u=Math.ceil(r.n/r.d),need=r.n*r.k;
+ card.innerHTML=`<p class="q">Colorie ${fr(r.n,r.d)} ${u>1?"d'une bande":'de la bande'}</p><p class="hint">${u>1?'Chaque bande vaut 1 unité.':'Touche les parts à colorier.'}</p>${Array(u).fill(`<div class="bar">${Array(p).fill('<button aria-label="part" aria-pressed="false"></button>').join('')}</div>`).join('')}<div class="mid"><button class="go" id="val">Valider</button></div>`;
+ const bs=[...card.querySelectorAll('.bar button')];bs.forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.classList.toggle('on')));
+ $('#val').onclick=()=>{const n=bs.filter(b=>b.classList.contains('on')).length;if(!n)return;bs.forEach((b,i)=>{b.disabled=1;if(n!=need)b.classList.toggle('on',i<need)});$('#val').remove();done(n==need,`${fr(r.n,r.d)} = ${fr(need,p)}`,`Une bande a ${p} parts : il fallait en colorier ${need}${n==need?'':`, tu en avais ${n}`}.`)}};
+const dline=r=>{card.innerHTML=`<p class="q">Place ${r.html} sur la droite</p><p class="hint">Touche la bonne graduation.</p><div class="line">${Array.from({length:11},(_,i)=>`<button aria-label="graduation ${i}"></button>`).join('')}</div><div class="ends"><span>${r.lo}</span><span>${r.hi}</span></div><div class="mid"><button class="go" id="val">Valider</button></div>`;
+ let s=-1;const bs=[...card.querySelectorAll('.line button')];bs.forEach((b,i)=>b.onclick=()=>{s=i;bs.forEach((x,j)=>x.className=j==i?'sel':'')});
+ $('#val').onclick=()=>{if(s<0)return;bs.forEach(b=>b.disabled=1);bs[s].className='no';bs[r.k].className='ok';$('#val').remove();done(s==r.k,`${r.html}${r.html==r.v?'':' = '+r.v}`,`Entre ${r.lo} et ${r.hi}, chaque graduation vaut ${r.step}. Il faut avancer de ${r.k}.`)}};
+const words=r=>{card.innerHTML=`<p class="q">Touche tous les ${CAT[r.c]}</p><p class="hint">Il y en a peut-être plusieurs.</p><div class="words">${r.s.map((w,i)=>`<button id="w${i}" aria-pressed="false">${w[0]}</button>`).join('')}</div><div class="mid"><button class="go" id="val">Valider</button></div>`;
+ const bs=[...card.querySelectorAll('.words button')];bs.forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.classList.toggle('sel')));
+ $('#val').onclick=()=>{const on=bs.map(b=>b.classList.contains('sel'));if(!on.some(Boolean))return;let ok=true;bs.forEach((b,i)=>{const g=r.s[i][1]==r.c;b.disabled=1;b.className=g?'ok':on[i]?'no':'';if(g!=on[i])ok=false});$('#val').remove();done(ok,`${CAT[r.c][0].toUpperCase()+CAT[r.c].slice(1)} : ${r.s.filter(w=>w[1]==r.c).map(w=>w[0]).join(', ')}`,{N:'Le nom désigne une personne, un animal, une chose ou un lieu.',A:"L'adjectif précise le nom et s'accorde avec lui.",V:'Le verbe change quand on change le temps de la phrase.',D:'Le déterminant se place avant le nom : le, une, mon, ce, deux…',O:'Le pronom personnel remplace ou désigne : je, tu, il, nous…',P:'La préposition est invariable et relie : à, dans, sur, avec…',B:"L'adverbe est invariable et précise souvent le verbe."}[r.c],'« '+r.s.map(w=>w[0]).join(' ')+'. »')}};
+const order=r=>{let o=[];card.innerHTML=`<p class="q">Du plus ancien au plus récent</p><p class="hint">Touche les événements dans l'ordre. Retouche pour annuler.</p><div class="opts">${r.e.map((e,i)=>`<button id="e${i}"><em></em><span>${e[1]}</span></button>`).join('')}</div><div class="mid" style="margin-top:16px"><button class="go" id="val">Valider</button></div>`;
+ const bs=[...card.querySelectorAll('.opts button')],dr=()=>bs.forEach((b,i)=>{const p=o.indexOf(i);b.className=p<0?'':'sel';b.firstChild.textContent=p<0?'':p+1});
+ bs.forEach((b,i)=>b.onclick=()=>{o=o.includes(i)?o.filter(x=>x!=i):[...o,i];dr()});
+ $('#val').onclick=()=>{if(o.length<4)return;const good=[0,1,2,3].sort((a,b)=>r.e[a][0]-r.e[b][0]);let ok=true;bs.forEach((b,i)=>{const g=good.indexOf(i)==o.indexOf(i);if(!g)ok=false;b.disabled=1;b.className=g?'ok':'no';b.lastChild.textContent=`${r.e[i][1]} (${yr(r.e[i][0])})`});$('#val').remove();done(ok,good.map(i=>`${yr(r.e[i][0])} : ${r.e[i][1]}`).join('<br>'),'')}};
+const memo=()=>{const ps=pick(CAP,6);let t=0,left=6,op=[],lock=0;const cs=shuf(ps.flatMap((p,i)=>p.map(x=>[x,i])));
+ card.innerHTML=`<p class="q">Associe chaque pays à sa capitale</p><p class="hint" id="cnt">0 essai</p><div class="memo">${cs.map((c,i)=>`<button id="m${i}" aria-label="carte cachée ${i+1}">?</button>`).join('')}</div>`;
+ const bs=[...card.querySelectorAll('.memo button')],g=cur;
+ bs.forEach((b,i)=>b.onclick=()=>{if(lock||b.className)return;b.className='up';b.textContent=cs[i][0];b.setAttribute('aria-label',cs[i][0]);op.push(i);if(op.length<2)return;t++;$('#cnt').textContent=t+(t>1?' essais':' essai');const[x,y]=op;op=[];
+  if(cs[x][1]==cs[y][1]){bs[x].className=bs[y].className='pair';if(!--left)setTimeout(()=>cur==g&&finish(t<=10?3:t<=15?2:1,`Toutes les paires en ${t} essais.`,ps.map(p=>p.join(' : '))),700)}
+  else{lock=1;setTimeout(()=>{[x,y].forEach(k=>{bs[k].className='';bs[k].textContent='?';bs[k].setAttribute('aria-label','carte cachée '+(k+1))});lock=0},1100)}})};
+
+/* ---------- Jeux ---------- */
+const G=[
+{id:'ciel',n:'Ciel',name:'Le grand défi',sub:'sciences, géo, mesures, EMC',bg:'s',cl:'wide sky',make:()=>qcm(pick(QUIZ,10)),show:choice},
+{id:'frise',n:7,name:'La frise',sub:'histoire',bg:'c',make:()=>Array.from({length:5},()=>({e:pick(EV,4)})),show:order},
+{id:'capit',n:8,name:'Mémory',sub:"capitales d'Europe",bg:'y',show:memo},
+{id:'homo',n:6,name:'Homophones',sub:'a ou à ? ces ou ses ?',bg:'w',cl:'wide',make:()=>qcm(pick(HOM,10)),show:choice},
+{id:'conj',n:4,name:'Conjugaison',sub:'tous les temps',bg:'y',make:()=>pick(CONJ,10).map(([q,h,a,w])=>({q,h:`Verbe ${h}`,a,c:shuf([a,...w])})),show:choice},
+{id:'nature',n:5,name:'Chasse aux mots',sub:'nature des mots',bg:'s',make:()=>pick(PHR,8).map(s=>{const c=[...new Set(s.map(w=>w[1]))].filter(c=>CAT[c]);return{s,c:c[R(0,c.length-1)]}}),show:words},
+{id:'droite',n:3,name:'La droite graduée',sub:'décimaux et grands nombres',bg:'c',cl:'wide',make:droite,show:dline},
+{id:'calc',n:1,name:'Calcul éclair',sub:'calcul mental',bg:'w',make:calc,show:pad},
+{id:'frac',n:2,name:'Fractions',sub:'colorie les parts',bg:'y',make:frac,show:fbar}];
+const KEY='marelle-cm2';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const home=()=>{cur=null;keyH=null;$('#play').hidden=true;$('#home').hidden=false;
+ const path=['calc','frac','droite','conj','nature','homo','frise','capit','ciel'],nx=path.find(i=>!S[i]);
+ $('#court').innerHTML=G.map((g,i)=>`<button id="g-${g.id}" data-i="${i}" class="${g.cl||''}" style="background:var(--${g.bg})${g.bg=="w"?";color:#fff":""}"><b>${g.n} · ${g.name}</b><small>${g.sub}</small><span class="st" role="img" aria-label="${S[g.id]||0} étoile sur 3">${stars(S[g.id]||0)}</span>${g.id==nx?'<svg class="palet" viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="18" rx="18" ry="11" fill="#7b2b18"/><ellipse cx="20" cy="13" rx="18" ry="11" fill="#e8482a"/><ellipse cx="20" cy="13" rx="10" ry="5.5" fill="#ff8d70"/></svg>':''}</button>`).join('');
+ $('#court').querySelectorAll('button').forEach(b=>b.onclick=()=>start(G[b.dataset.i]));
+ const t=G.reduce((s,g)=>s+(S[g.id]||0),0);$('#tot').textContent=`${t} étoile${t>1?'s':''} sur 27`;scrollTo(0,0)};
+
+let rs,ix,res,err,t0;
+const start=g=>{cur={g};$('#home').hidden=true;$('#play').hidden=false;$('#gname').textContent=g.name;$('#fb').innerHTML='';$('#bar').innerHTML='';t0=Date.now();res=[];err=[];ix=0;scrollTo(0,0);
+ if(!g.make)return g.show();rs=g.make();next()};
+const bar=()=>$('#bar').innerHTML=rs.map((_,i)=>`<i class="${i<res.length?(res[i]?'v':'x'):i==ix?'n':''}"></i>`).join('');
+const next=()=>{$('#fb').innerHTML='';if(ix>=rs.length){const n=res.filter(Boolean).length,p=n/rs.length,s=Math.round((Date.now()-t0)/1000);$('#bar').innerHTML='';
+  return finish(p>=.9?3:p>=.7?2:p>=.5?1:0,`${n} bonne${n>1?'s':''} réponse${n>1?'s':''} sur ${rs.length}${cur.g.id=='calc'?`, en ${s} secondes`:''}.`,err,1)}
+ bar();cur.g.show(rs[ix]);scrollTo(0,0)};
+done=(ok,sol,why,ctx)=>{res.push(ok);if(!ok)err.push((ctx?ctx+'<br>':'')+sol);ix++;bar();
+ $('#fb').innerHTML=`${bird(ok?1:2)}<div><b>${ok?['Bravo !','Bien joué !','Exact !','Super !'][R(0,3)]:'Presque !'}</b>${ok?'':sol+'<br>'}${why||''}</div><button class="go" id="nx">${ix<rs.length?'Suivant':'Résultat'}</button>`;
+ $('#nx').onclick=next;$('#nx').focus({preventScroll:true});$('#nx').scrollIntoView({block:'nearest'})};
+const finish=(n,txt,list,isErr)=>{const g=cur.g;keyH=null;S[g.id]=Math.max(S[g.id]||0,n);save();$('#fb').innerHTML='';
+ card.innerHTML=`<div class="end">${bird(n?1:2)}<h2>${['Continue à t\'entraîner','Bon début','Très bien','Parfait'][n]} !</h2><div class="st" role="img" aria-label="${n} étoiles sur 3">${stars(n)}</div><p>${txt}</p>${list.length?`<p style="text-align:left;margin-bottom:0"><strong>${isErr?'À revoir :':'À retenir :'}</strong></p><ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="btns"><button class="go" id="again">Rejouer</button><button class="ghost" id="hm">Autre case</button></div></div>`;
+ $('#again').onclick=()=>start(g);$('#hm').onclick=home;scrollTo(0,0)};
+
+addEventListener('keydown',e=>{if(!keyH||e.ctrlKey||e.metaKey)return;const k=e.key=='.'?',':e.key=='Backspace'?'⌫':e.key=='Enter'?'ok':e.key;if(/^(\d|,|⌫|ok)$/.test(k)){e.preventDefault();keyH(k)}});
+$('#back').onclick=home;
+let arm=0;$('#reset').onclick=e=>{if(!arm){arm=1;e.target.textContent='Toucher encore pour confirmer';setTimeout(()=>{arm=0;e.target.textContent='Tout effacer'},4000)}else{S={};save();arm=0;e.target.textContent='Tout effacer';home()}};
+$('#bird0').innerHTML=bird(0);home();
+}
+</script>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>

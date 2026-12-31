@@ -1,0 +1,2 @@
+{"name":"La marelle du CM2","short_name":"Marelle CM2","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#1c5bbf","theme_color":"#1c5bbf","lang":"fr",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
